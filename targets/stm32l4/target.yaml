@@ -1,0 +1,2 @@
+requires: [cortex-m4]
+components: [hw-stm32l4]
