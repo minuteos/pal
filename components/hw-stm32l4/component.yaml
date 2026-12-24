@@ -1,0 +1,3 @@
+# The STM32L4's register blocks, generated from the family's SVD
+# (hw/generate.sh, docs/hw.md). The stm32l4 target activates it.
+requires: []

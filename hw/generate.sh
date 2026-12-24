@@ -17,3 +17,8 @@ blocks() {   # component url sha256 peripheral...
   echo "$sum  $file" | sha256sum -c --status || { echo "error: $url is not the file its blocks were generated from" >&2; exit 1; }
   dotnet run --project hw/gen -- "$file" "$out" "$@"
 }
+
+blocks hw-stm32l4 \
+  https://raw.githubusercontent.com/cmsis-svd/cmsis-svd-data/c65f8551e57c770344d229dcaa0bf838fa29aff4/data/STMicro/STM32L4x6.svd \
+  0af45ef6d1f9d8a72f945b0c72dd92f89135e9aab66182226b5fc127f4fcb750 \
+  USART1
