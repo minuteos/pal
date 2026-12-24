@@ -1,0 +1,4 @@
+# The package manifest at the well-defined root (beside components/ and
+# targets/): a project names this package and maps it in `sources:`
+# (minuteos/core, docs/driver/packages.md).
+name: pal
