@@ -1,0 +1,5 @@
+# The STM32 USART as an asynchronous serial port between two pipes: an
+# interrupt handler and two tasks around core's byte rings (docs/drivers.md).
+# The register block comes from the family's hw component, which the family's
+# target activates.
+requires: [io]
