@@ -16,20 +16,7 @@ jobs:
       - run: hw/generate.sh
       - run: test -z "$(git status --porcelain components)"
 
-  # core is private: the gate below needs a token that can read it
-  core:
-    runs-on: ubuntu-latest
-    outputs:
-      readable: ${{ steps.token.outputs.readable }}
-    steps:
-      - id: token
-        env:
-          CORE_TOKEN: ${{ secrets.CORE_TOKEN }}
-        run: echo "readable=${{ env.CORE_TOKEN != '' }}" >> "$GITHUB_OUTPUT"
-
   usart:
-    needs: core
-    if: needs.core.outputs.readable == 'true'
     runs-on: ubuntu-latest
     env:
       RENODE_VERSION: 1.15.3
@@ -38,7 +25,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: minuteos/core
-          token: ${{ secrets.CORE_TOKEN }}
           path: core
       - uses: actions/setup-dotnet@v4
         with:
@@ -46,6 +32,6 @@ jobs:
       - name: Install cross toolchain + Renode
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q gcc-arm-none-eabi clang lld
+          sudo apt-get install -y -q gcc-arm-none-eabi clang lld llvm
           curl -sSL --fail https://github.com/renode/renode/releases/download/v$RENODE_VERSION/renode-$RENODE_VERSION.linux-portable-dotnet.tar.gz | tar xz -C "$RUNNER_TEMP"
       - run: CORE=core RENODE="$RUNNER_TEMP/renode_$RENODE_VERSION-dotnet_portable/renode" eng/check-usart.sh

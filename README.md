@@ -6,8 +6,7 @@ and the drivers over them. `core` keeps the kernel, the pipe and the
 architecture; what knows a vendor or a part is to live here (`core`'s
 emulation platform and its QEMU machine have yet to move).
 
-A project uses it as a package (`core`, `docs/driver/packages.md`); the
-repository is private, so fetching it needs git credentials for it:
+A project uses it as a package (`core`, `docs/driver/packages.md`):
 
 ```yaml
 packages: [pal]
